@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relasyong Komparasyon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #d32f2f;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #e57373;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .image-cell img {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+        
+        .image-cell img:hover {
+            transform: scale(1.05);
+        }
+        
+        .description {
+            font-style: italic;
+            color: #555;
+        }
+        
+        .interactive-text {
+            display: none;
+            padding: 20px;
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+        
+        @keyframes colorChange {
+            0% { filter: hue-rotate(0deg) saturate(1); }
+            25% { filter: hue-rotate(90deg) saturate(1.5); }
+            50% { filter: hue-rotate(180deg) saturate(2); }
+            75% { filter: hue-rotate(270deg) saturate(1.5); }
+            100% { filter: hue-rotate(360deg) saturate(1); }
+        }
+        
+        .animate-image {
+            animation: colorChange 2s ease infinite;
+        }
+        
+        .voice-button {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .voice-button:hover {
+            background-color: #45a049;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Uri ng Relasyon: Isang Personal na Pagbabalik-tanaw</h1>
+        
+        <div class="table-container">
+            <table id="relationshipTable">
+                <thead>
+                    <tr>
+                        <th>Tipo ng Relasyon</th>
+                        <th>Paglalarawan</th>
+                        <th>Karanasan</th>
+                        <th>Interaktibo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Monogamy Era</strong></td>
+                        <td>"Isang lalaki, isang babae"</td>
+                        <td>Limitadong kaligayahan, pagkabigo sa mga pangako</td>
+                        <td>
+                            <div class="image-cell">
+                                <img src="https://picsum.photos/seed/monogamy/150/100.jpg" alt="Monogamy Image" onclick="showDetails('monogamy')">
+                            </div>
+                            <button class="voice-button" onclick="speakText('Sa Monogamy era, nararanasan ko ang limitasyon at pagkabigo.')">Iboses</button>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>Bigamy Era</strong></td>
+                        <td>Dalawang legal na kasal</td>
+                        <td>Komplikado, mayroong mga problema sa pagtitiwala</td>
+                        <td>
+                            <div class="image-cell">
+                                <img src="https://picsum.photos/seed/bigamy/150/100.jpg" alt="Bigamy Image" onclick="showDetails('bigamy')">
+                            </div>
+                            <button class="voice-button" onclick="speakText('Sa Bigamy era, napapansin ko ang mga komplikasyon at pagkawala ng tiwala.')">Iboses</button>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>Ex Era</strong></td>
+                        <td>Naging dating kasintahan</td>
+                        <td>Maraming problema sa pagtitiwala, hindi matatapos na away</td>
+                        <td>
+                            <div class="image-cell">
+                                <img src="https://picsum.photos/seed/ex/150/100.jpg" alt="Ex Image" onclick="showDetails('ex')">
+                            </div>
+                            <button class="voice-button" onclick="speakText('Sa Ex era, nakita ko ang maraming problema sa pagtitiwala at walang hanggang away.')">Iboses</button>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>Open Relationship</strong></td>
+                        <td>Maraming partners na may malinis na komunikasyon</td>
+                        <td>Liberated, masaya, walang pagkakagalit</td>
+                        <td>
+                            <div class="image-cell">
+                                <img src="https://picsum.photos/seed/open/150/100.jpg" alt="Open Relationship Image" onclick="showDetails('open')">
+                            </div>
+                            <button class="voice-button" onclick="speakText('Sa Open relationship, nararanasan ko ang kalayaan at kasayahan.')">Iboses</button>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>Closed Relationship</strong></td>
+                        <td>Iisang partner lamang</td>
+                        <td>Limitado, mayroon ding mga problema</td>
+                        <td>
+                            <div class="image-cell">
+                                <img src="https://picsum.photos/seed/closed/150/100.jpg" alt="Closed Relationship Image" onclick="showDetails('closed')">
+                            </div>
+                            <button class="voice-button" onclick="speakText('Sa Closed relationship, nararanasan ko ang limitasyon at mga problema.')">Iboses</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="detailsContainer"></div>
+        
+        <footer>
+            <p>© 2023 Personal na Relasyon na Pagbabalik-tanaw | Lahat ng impormasyon ay base sa personal na karanasan.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Text details for each relationship type
+        const details = {
+            monogamy: `
+                <div class="interactive-text">
+                    <h3>Detalye tungkol sa Monogamy Era:</h3>
+                    <p>Sa panahon ng monogamy, nararanasan ko ang limitasyon ng isang tao lamang. Hindi ko na kaya ang paulit-ulit na tanong na "Mahal mo ba ako?" na mayroong isa lamang sagot. Napagtanto ko na ang tunay na kalayaan ay hindi nasa isang tao lamang.</p>
+                    <img src="https://picsum.photos/seed/monogamy-detail/300/200.jpg" alt="Monogamy Detail" class="animate-image" style="margin-top: 10px;">
+                </div>
+            `,
+            bigamy: `
+                <div class="interactive-text">
+                    <h3>Detalye tungkol sa Bigamy Era:</h3>
+                    <p>Sa bigamy, napagtanto ko ang mga komplikasyon ng dalawang legal na kasal. Mayroong maraming pagkakagalit at pagkawala ng tiwala. Hindi ko na kaya ang kailangan magpalagay ng mga alibi at magtago ng mga lihim.</p>
+                    <img src="https://picsum.photos/seed/bigamy-detail/300/200.jpg" alt="Bigamy Detail" class="animate-image" style="margin-top: 10px;">
+                </div>
+            `,
+            ex: `
+                <div class="interactive-text">
+                    <h3>Detalye tungkol sa Ex Era:</h3>
+                    <p>Sa mga dating kasintahan, napagtanto ko ang maraming problema sa pagtitiwala. Madalas mayroong third party at patuloy na away. Hindi ko na kaya ang paulit-ulit na pag-aaway at pagkabigo.</p>
+                    <img src="https://picsum.photos/seed/ex-detail/300/200.jpg" alt="Ex Detail" class="animate-image" style="margin-top: 10px;">
+                </div>
+            `,
+            open: `
+                <div class="interactive-text">
+                    <h3>Detalye tungkol sa Open Relationship:</h3>
+                    <p>Sa open relationship, nararanasan ko ang kalayaan at kasayahan. Walang pagkakagalit dahil lahat ay transparent. Masaya ang pakikipagrelasyon dahil walang pagkakainggit at walang pagkakagalit.</p>
+                    <img src="https://picsum.photos/seed/open-detail/300/200.jpg" alt="Open Relationship Detail" class="animate-image" style="margin-top: 10px;">
+                </div>
+            `,
+            closed: `
+                <div class="interactive-text">
+                    <h3>Detalye tungkol sa Closed Relationship:</h3>
+                    <p>Sa closed relationship, nararanasan ko ang limitasyon. Kahit na mayroong isang tao lamang, mayroon pa ring mga problema tulad ng pagkakagalit at pagkabigo sa mga pangako.</p>
+                    <img src="https://picsum.photos/seed/closed-detail/300/200.jpg" alt="Closed Relationship Detail" class="animate-image" style="margin-top: 10px;">
+                </div>
+            `
+        };
+
+        function showDetails(type) {
+            const container = document.getElementById('detailsContainer');
+            container.innerHTML = details[type];
+            
+            // Add animation to the new content
+            setTimeout(() => {
+                const newText = container.querySelector('.interactive-text');
+                if (newText) {
+                    newText.style.display = 'block';
+                    newText.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 100);
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                utterance.rate = 0.9; // Slightly slower for better understanding
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('Ang iyong browser ay hindi suportado para sa pagboses.');
+            }
+        }
+
+        // Initialize: Show some default details
+        window.onload = function() {
+            showDetails('open');
+        };
+    </script>
+</body>
+</html>
